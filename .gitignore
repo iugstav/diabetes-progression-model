@@ -1,0 +1,5 @@
+.diseases-env/
+csv/
+csv-compressed/
+encoders/
+output/
