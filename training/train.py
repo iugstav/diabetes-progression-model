@@ -108,7 +108,7 @@ if __name__ == "__main__":
     for parent, child in edges:
         parents_map[child].append(parent)
 
-    df_aug = df_long.copy()
+    df_aug = df_long.copy().drop(columns=["patient_id"])
     for child, parents in parents_map.items():
         if child not in df_aug.columns:
             print(f"filho {child} não pertence às colunas, pulando aumento")

@@ -150,7 +150,7 @@ def build_two_slice_df(seq_df, base_vars, t0_suffix="_0", t1_suffix="_1", dropna
             f"As colunas esperadas estão faltando no sequences_df: {missing}"
         )
 
-    df2 = seq_df[cols].copy()
+    df2 = seq_df[["patient_id"] + cols].copy()
     if dropna:
         df2 = df2.dropna().reset_index(drop=True)
     return df2
@@ -329,7 +329,6 @@ def augment_with_pseudo_counts(
     # default values (mode) for other columns
     default_vals = {}
     for c in df.columns:
-
         if not pd.api.types.is_categorical_dtype(df[c]):
             df[c] = pd.Categorical(df[c])
 
